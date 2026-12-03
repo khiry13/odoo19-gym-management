@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Root menu (visible in the app switcher), then one level per section -->
+    <menuitem id="gym_menu_root" name="Gym" groups="gym_management.group_gym_user">
+        <menuitem id="gym_menu_plans" name="Plans">
+            <menuitem id="gym_plan_menu_action" action="gym_management.gym_plan_action"/>
+        </menuitem>
+        <menuitem id="gym_menu_members" name="Members">
+            <menuitem id="gym_member_menu_action" action="gym_management.gym_member_action"/>
+        </menuitem>
+        <menuitem id="gym_menu_subscriptions" name="Subscriptions">
+            <menuitem id="gym_subscription_menu_action" action="gym_management.gym_subscription_action"/>
+        </menuitem>
+    </menuitem>
+</odoo>

@@ -1,0 +1,7 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_gym_plan_user,gym.plan user,model_gym_plan,group_gym_user,1,0,0,0
+access_gym_plan_manager,gym.plan manager,model_gym_plan,group_gym_manager,1,1,1,1
+access_gym_member_user,gym.member user,model_gym_member,group_gym_user,1,0,0,0
+access_gym_member_manager,gym.member manager,model_gym_member,group_gym_manager,1,1,1,1
+access_gym_subscription_user,gym.subscription user,model_gym_subscription,group_gym_user,1,0,0,0
+access_gym_subscription_manager,gym.subscription manager,model_gym_subscription,group_gym_manager,1,1,1,1

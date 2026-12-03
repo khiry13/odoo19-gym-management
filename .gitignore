@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.log
+*.swp
+.idea/
+.vscode/
+.DS_Store

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List view: the table of plans -->
+    <record id="gym_plan_view_list" model="ir.ui.view">
+        <field name="name">gym.plan.list</field>
+        <field name="model">gym.plan</field>
+        <field name="arch" type="xml">
+            <list string="Gym Plans">
+                <field name="name"/>
+                <field name="session_count"/>
+                <field name="duration_days"/>
+                <field name="price"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form view: the page of a single plan -->
+    <record id="gym_plan_view_form" model="ir.ui.view">
+        <field name="name">gym.plan.form</field>
+        <field name="model">gym.plan</field>
+        <field name="arch" type="xml">
+            <form string="Gym Plan">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="session_count"/>
+                        </group>
+                        <group>
+                            <field name="duration_days"/>
+                            <field name="price"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search view: search by name, filter active plans, group by duration -->
+    <record id="gym_plan_view_search" model="ir.ui.view">
+        <field name="name">gym.plan.search</field>
+        <field name="model">gym.plan</field>
+        <field name="arch" type="xml">
+            <search string="Gym Plans">
+                <field name="name"/>
+                <filter name="active" string="Active" domain="[('active', '=', True)]"/>
+                <filter name="group_duration" string="Duration" context="{'group_by': 'duration_days'}"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Window action: links the menus to the model views -->
+    <record id="gym_plan_action" model="ir.actions.act_window">
+        <field name="name">Gym Plans</field>
+        <field name="res_model">gym.plan</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Privilege: the named section the Gym groups appear under in Settings > Users -->
+    <record id="gym_privilege" model="res.groups.privilege">
+        <field name="name">Gym Management</field>
+        <field name="category_id" ref="base.module_category_gym_management"/>
+    </record>
+
+    <!-- Gym user: read only. Implies base internal user. -->
+    <record id="group_gym_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="privilege_id" ref="gym_privilege"/>
+        <field name="implied_ids" eval="[Command.link(ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Gym manager: full access. Implies the gym user group above. -->
+    <record id="group_gym_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="privilege_id" ref="gym_privilege"/>
+        <field name="implied_ids" eval="[Command.link(ref('gym_management.group_gym_user'))]"/>
+    </record>
+</odoo>
